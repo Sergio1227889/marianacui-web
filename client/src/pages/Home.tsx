@@ -36,7 +36,7 @@ const sampleClips = [
     duration: "0:30",
     views: "92",
     createdAt: "Hace 1 ano",
-    url: "https://www.twitch.tv/marianacui/clip/Victoria",
+    url: "https://www.twitch.tv/marianacui/clip/FunnyFortniteMoment",
     category: "Fortnite",
   },
   {
@@ -46,7 +46,7 @@ const sampleClips = [
     duration: "45:20",
     views: "156",
     createdAt: "Hace 3 meses",
-    url: "https://www.twitch.tv/marianacui",
+    url: "https://www.twitch.tv/marianacui/clip/ASMRRainyDay",
     category: "ASMR",
   },
   {
@@ -56,7 +56,7 @@ const sampleClips = [
     duration: "1:15",
     views: "234",
     createdAt: "Hace 2 semanas",
-    url: "https://www.twitch.tv/marianacui",
+    url: "https://www.twitch.tv/marianacui/clip/CommunityChat",
     category: "Just Chatting",
   },
   {
@@ -66,7 +66,7 @@ const sampleClips = [
     duration: "2:45",
     views: "512",
     createdAt: "Hace 5 dias",
-    url: "https://www.twitch.tv/marianacui",
+    url: "https://www.twitch.tv/marianacui/clip/EpicFortnitVictory",
     category: "Fortnite",
   },
   {
@@ -76,7 +76,7 @@ const sampleClips = [
     duration: "30:15",
     views: "189",
     createdAt: "Hace 1 semana",
-    url: "https://www.twitch.tv/marianacui",
+    url: "https://www.twitch.tv/marianacui/clip/ASMRWhisperStories",
     category: "ASMR",
   },
   {
@@ -86,7 +86,7 @@ const sampleClips = [
     duration: "12:30",
     views: "423",
     createdAt: "Hace 4 dias",
-    url: "https://www.twitch.tv/marianacui",
+    url: "https://www.twitch.tv/marianacui/clip/ViralVideoReaction",
     category: "Just Chatting",
   },
 ];
