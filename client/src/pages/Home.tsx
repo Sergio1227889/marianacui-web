@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ExternalLink, Twitch, Instagram, Twitter, Heart, Users, Target, ChevronDown, Gamepad2, Mic2, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import ClipsGallery from "@/components/ClipsGallery";
 
 /**
  * Design Philosophy: Neon Gaming Elegance
@@ -25,6 +26,70 @@ interface StreamCategory {
     details: string[];
   }[];
 }
+
+// Sample clips data - In production, this would be fetched from Twitch API
+const sampleClips = [
+  {
+    id: "clip-1",
+    title: "Matando a mi propio hermanito en Fortnite",
+    thumbnail: "https://static-cdn.jtvnw.net/previews-ttv/live_user_marianacui-320x180.jpg",
+    duration: "0:30",
+    views: "92",
+    createdAt: "Hace 1 ano",
+    url: "https://www.twitch.tv/marianacui/clip/Victoria",
+    category: "Fortnite",
+  },
+  {
+    id: "clip-2",
+    title: "ASMR Relajante - Sonidos de Lluvia",
+    thumbnail: "https://static-cdn.jtvnw.net/previews-ttv/live_user_marianacui-320x180.jpg",
+    duration: "45:20",
+    views: "156",
+    createdAt: "Hace 3 meses",
+    url: "https://www.twitch.tv/marianacui",
+    category: "ASMR",
+  },
+  {
+    id: "clip-3",
+    title: "Conversacion Epica con la Comunidad",
+    thumbnail: "https://static-cdn.jtvnw.net/previews-ttv/live_user_marianacui-320x180.jpg",
+    duration: "1:15",
+    views: "234",
+    createdAt: "Hace 2 semanas",
+    url: "https://www.twitch.tv/marianacui",
+    category: "Just Chatting",
+  },
+  {
+    id: "clip-4",
+    title: "Victoria Epica en Fortnite - Top 1",
+    thumbnail: "https://static-cdn.jtvnw.net/previews-ttv/live_user_marianacui-320x180.jpg",
+    duration: "2:45",
+    views: "512",
+    createdAt: "Hace 5 dias",
+    url: "https://www.twitch.tv/marianacui",
+    category: "Fortnite",
+  },
+  {
+    id: "clip-5",
+    title: "ASMR Whisper - Historias Relajantes",
+    thumbnail: "https://static-cdn.jtvnw.net/previews-ttv/live_user_marianacui-320x180.jpg",
+    duration: "30:15",
+    views: "189",
+    createdAt: "Hace 1 semana",
+    url: "https://www.twitch.tv/marianacui",
+    category: "ASMR",
+  },
+  {
+    id: "clip-6",
+    title: "Reaccion a Videos Virales - Hilarious",
+    thumbnail: "https://static-cdn.jtvnw.net/previews-ttv/live_user_marianacui-320x180.jpg",
+    duration: "12:30",
+    views: "423",
+    createdAt: "Hace 4 dias",
+    url: "https://www.twitch.tv/marianacui",
+    category: "Just Chatting",
+  },
+];
 
 const streamCategories: StreamCategory[] = [
   {
@@ -386,6 +451,13 @@ export default function Home() {
 
         <div className="mt-12 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-30" />
       </section>
+
+      {/* Clips Gallery Section */}
+      <ClipsGallery
+        clips={sampleClips}
+        title="Clips Destacados"
+        description="Los mejores momentos y clips más vistos de MarianaCui. Haz clic para ver en Twitch."
+      />
 
       {/* Social Links Section */}
       <section className="py-16">
