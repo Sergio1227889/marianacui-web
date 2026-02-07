@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ExternalLink, Twitch, Instagram, Twitter, Heart, Users, Target, ChevronDown, Gamepad2, Mic2, MessageCircle } from "lucide-react";
+import { ExternalLink, Twitch, Instagram, Twitter, Heart, Users, Target, ChevronDown, Gamepad2, Mic2, MessageCircle, Sparkles, Trophy, Music } from "lucide-react";
 import { useState } from "react";
-import ClipsGallery from "@/components/ClipsGallery";
+import StreamerHighlights from "@/components/StreamerHighlights";
 
 /**
  * Design Philosophy: Neon Gaming Elegance
@@ -452,11 +452,60 @@ export default function Home() {
         <div className="mt-12 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-30" />
       </section>
 
-      {/* Clips Gallery Section */}
-      <ClipsGallery
-        clips={sampleClips}
-        title="Clips Destacados"
-        description="Los mejores momentos y clips más vistos de MarianaCui. Haz clic para ver en Twitch."
+      {/* Streamer Highlights Section */}
+      <StreamerHighlights
+        highlights={[
+          {
+            id: "highlight-1",
+            title: "Streamer Versatil",
+            description: "MarianaCui domina multiples generos de entretenimiento: desde gaming competitivo hasta ASMR relajante, ofreciendo contenido diverso para todos los gustos.",
+            icon: <Sparkles className="w-6 h-6 text-white" />,
+            color: "from-primary via-secondary to-blue-400",
+            stat: "3",
+          },
+          {
+            id: "highlight-2",
+            title: "Comunidad Activa",
+            description: "Con 3.2K seguidores y una comunidad comprometida, MarianaCui ha construido un espacio acogedor donde los fans se sienten valorados y escuchados.",
+            icon: <Users className="w-6 h-6 text-white" />,
+            color: "from-secondary via-primary to-purple-500",
+            stat: "3.2K",
+          },
+          {
+            id: "highlight-3",
+            title: "Fortnite Pro",
+            description: "Demuestra habilidades competitivas en Fortnite con estrategia avanzada, construccion rapida y momentos epicos de victoria que mantienen a la audiencia al borde del asiento.",
+            icon: <Gamepad2 className="w-6 h-6 text-white" />,
+            color: "from-blue-400 via-cyan-400 to-primary",
+            stat: "GAME",
+          },
+          {
+            id: "highlight-4",
+            title: "Maestro del ASMR",
+            description: "Crea experiencias relajantes con sonidos cautivadores, susurros tranquilos e historias meditativas perfectas para descansar, dormir o simplemente desconectarse del estres.",
+            icon: <Music className="w-6 h-6 text-white" />,
+            color: "from-purple-500 via-pink-500 to-secondary",
+            stat: "ZZZ",
+          },
+          {
+            id: "highlight-5",
+            title: "Entretenimiento Autentico",
+            description: "Las transmisiones de Just Chatting de MarianaCui son conversaciones genuinas, divertidas y llenas de energia que crean conexiones reales con la comunidad.",
+            icon: <MessageCircle className="w-6 h-6 text-white" />,
+            color: "from-pink-500 via-rose-500 to-primary",
+            stat: "CHAT",
+          },
+          {
+            id: "highlight-6",
+            title: "Contenido Consistente",
+            description: "Transmisiones regulares y de calidad que demuestran dedicacion y profesionalismo. MarianaCui se compromete con su comunidad entregando entretenimiento de primer nivel.",
+            icon: <Trophy className="w-6 h-6 text-white" />,
+            color: "from-yellow-400 via-orange-400 to-primary",
+            stat: "PRO",
+          },
+        ]}
+        title="Datos Interesantes"
+        description="Descubre que hace especial a MarianaCui como streamer"
       />
 
       {/* Social Links Section */}
