@@ -1,16 +1,174 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ExternalLink, Twitch, Instagram, Twitter, Heart, Users, Target } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ExternalLink, Twitch, Instagram, Twitter, Heart, Users, Target, ChevronDown, Gamepad2, Mic2, MessageCircle } from "lucide-react";
+import { useState } from "react";
 
 /**
  * Design Philosophy: Neon Gaming Elegance
  * - Dark background (#0a0e27) with neon accents (pink #ff006e, purple #8338ec, blue #3a86ff)
  * - Asymmetric layout with hero banner and content sections
  * - Poppins typography for modern gaming aesthetic
+ * - Interactive accordion components for expandable content
  * - Smooth animations and hover effects with neon glow
  */
 
+interface StreamCategory {
+  id: string;
+  title: string;
+  icon: React.ReactNode;
+  color: string;
+  description: string;
+  subcategories: {
+    title: string;
+    description: string;
+    details: string[];
+  }[];
+}
+
+const streamCategories: StreamCategory[] = [
+  {
+    id: "just-chatting",
+    title: "Just Chatting",
+    icon: <MessageCircle className="w-6 h-6" />,
+    color: "from-primary to-secondary",
+    description: "Conversaciones auténticas y entretenimiento casual",
+    subcategories: [
+      {
+        title: "Conversaciones Casuales",
+        description: "Charlas relajadas sobre temas variados",
+        details: [
+          "Temas de actualidad y tendencias",
+          "Historias personales y anécdotas",
+          "Interacción directa con el chat",
+          "Reacciones a videos virales",
+        ],
+      },
+      {
+        title: "Eventos Especiales",
+        description: "Momentos únicos y celebraciones",
+        details: [
+          "Cumpleaños y aniversarios del canal",
+          "Colaboraciones con otros streamers",
+          "Retos y desafíos comunitarios",
+          "Q&A (Preguntas y Respuestas)",
+        ],
+      },
+      {
+        title: "Entretenimiento Interactivo",
+        description: "Actividades que involucran a la comunidad",
+        details: [
+          "Juegos de trivia y acertijos",
+          "Votaciones comunitarias",
+          "Sorteos y giveaways",
+          "Juegos de mesa virtuales",
+        ],
+      },
+    ],
+  },
+  {
+    id: "fortnite",
+    title: "Fortnite",
+    icon: <Gamepad2 className="w-6 h-6" />,
+    color: "from-blue-400 to-secondary",
+    description: "Gameplay intenso y competencia estratégica",
+    subcategories: [
+      {
+        title: "Modo Batalla Real",
+        description: "Partidas competitivas en Battle Royale",
+        details: [
+          "Estrategia de posicionamiento",
+          "Construcción y combate avanzado",
+          "Búsqueda de victorias",
+          "Análisis de jugadas",
+        ],
+      },
+      {
+        title: "Desafíos y Objetivos",
+        description: "Completar misiones y retos especiales",
+        details: [
+          "Desafíos semanales del pase de batalla",
+          "Misiones de temporada",
+          "Logros y medallas especiales",
+          "Eventos limitados de Fortnite",
+        ],
+      },
+      {
+        title: "Entrenamientos",
+        description: "Mejora de habilidades y técnicas",
+        details: [
+          "Práctica de construcción rápida",
+          "Mejora de puntería y sensibilidad",
+          "Análisis de replays",
+          "Consejos para nuevos jugadores",
+        ],
+      },
+      {
+        title: "Modo Creativo",
+        description: "Mapas personalizados y modos especiales",
+        details: [
+          "Exploración de mapas creativos",
+          "Juegos personalizados de la comunidad",
+          "Parkour y desafíos de habilidad",
+          "Modos de juego alternativos",
+        ],
+      },
+    ],
+  },
+  {
+    id: "asmr",
+    title: "ASMR",
+    icon: <Mic2 className="w-6 h-6" />,
+    color: "from-secondary to-primary",
+    description: "Contenido relajante para descansar y meditar",
+    subcategories: [
+      {
+        title: "Sonidos Relajantes",
+        description: "Sonidos naturales y ambientales",
+        details: [
+          "Sonidos de lluvia y tormentas",
+          "Naturaleza y animales",
+          "Agua y cascadas",
+          "Viento y brisa suave",
+        ],
+      },
+      {
+        title: "Whispering & Talking",
+        description: "Susurros y conversación tranquila",
+        details: [
+          "Susurros relajantes",
+          "Historias contadas suavemente",
+          "Meditación guiada",
+          "Afirmaciones positivas",
+        ],
+      },
+      {
+        title: "Sonidos Táctiles",
+        description: "Sonidos de texturas y materiales",
+        details: [
+          "Tapping en diferentes superficies",
+          "Sonidos de papel y cartón",
+          "Texturas suaves y crochet",
+          "Sonidos de objetos cotidianos",
+        ],
+      },
+      {
+        title: "Sesiones de Sueño",
+        description: "Contenido especial para dormir",
+        details: [
+          "Sesiones largas sin interrupciones",
+          "Música relajante de fondo",
+          "Ambientes tranquilos",
+          "Duración optimizada para descanso",
+        ],
+      },
+    ],
+  },
+];
+
 export default function Home() {
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
       {/* Navigation Bar */}
@@ -143,141 +301,90 @@ export default function Home() {
         <div className="mt-12 h-px bg-gradient-to-r from-transparent via-secondary to-transparent opacity-30" />
       </section>
 
-      {/* Content Categories Section */}
+      {/* Content Categories with Accordion */}
       <section className="py-16">
         <div className="container">
-          <h2 className="text-3xl font-bold mb-12 text-center">
-            Contenido <span className="text-primary">Principal</span>
+          <h2 className="text-3xl font-bold mb-4 text-center">
+            Categorías de <span className="text-primary">Contenido</span>
           </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Explora las diferentes categorías de streams que MarianaCui ofrece. Haz clic en cada una para ver las subcategorías y detalles específicos.
+          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Just Chatting */}
-            <Card className="bg-card border-border/50 overflow-hidden hover:border-primary/50 transition-all duration-300 group">
-              <div className="h-40 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-10 transition-opacity" />
-                <span className="text-5xl font-bold text-primary/30 group-hover:text-primary/50 transition-colors">💬</span>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2">Just Chatting</h3>
-                <p className="text-muted-foreground text-sm">
-                  Conversaciones auténticas, entretenimiento casual y momentos especiales con la comunidad.
-                </p>
-              </div>
-            </Card>
+          <div className="space-y-4">
+            {streamCategories.map((category) => (
+              <div key={category.id} className="group">
+                <Card className="bg-card border-border/50 overflow-hidden hover:border-primary/50 transition-all duration-300">
+                  <button
+                    onClick={() =>
+                      setExpandedCategory(
+                        expandedCategory === category.id ? null : category.id
+                      )
+                    }
+                    className="w-full p-6 flex items-center justify-between hover:bg-card/50 transition-colors"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`p-3 rounded-lg bg-gradient-to-br ${category.color} text-white`}>
+                        {category.icon}
+                      </div>
+                      <div className="text-left">
+                        <h3 className="text-xl font-bold">{category.title}</h3>
+                        <p className="text-sm text-muted-foreground">
+                          {category.description}
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${
+                        expandedCategory === category.id ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
 
-            {/* Fortnite */}
-            <Card className="bg-card border-border/50 overflow-hidden hover:border-blue-400/50 transition-all duration-300 group">
-              <div className="h-40 bg-gradient-to-br from-blue-400/20 to-secondary/20 flex items-center justify-center overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-secondary opacity-0 group-hover:opacity-10 transition-opacity" />
-                <span className="text-5xl font-bold text-blue-400/30 group-hover:text-blue-400/50 transition-colors">🎮</span>
+                  {expandedCategory === category.id && (
+                    <div className="border-t border-border/50 bg-background/50 p-6">
+                      <Accordion type="single" collapsible className="w-full">
+                        {category.subcategories.map((subcategory, index) => (
+                          <AccordionItem
+                            key={index}
+                            value={`${category.id}-${index}`}
+                            className="border-border/30"
+                          >
+                            <AccordionTrigger className="hover:text-primary transition-colors">
+                              <div className="text-left">
+                                <h4 className="font-semibold">
+                                  {subcategory.title}
+                                </h4>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                  {subcategory.description}
+                                </p>
+                              </div>
+                            </AccordionTrigger>
+                            <AccordionContent className="pt-4">
+                              <ul className="space-y-2">
+                                {subcategory.details.map((detail, idx) => (
+                                  <li
+                                    key={idx}
+                                    className="flex items-start gap-3 text-muted-foreground"
+                                  >
+                                    <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+                                    <span>{detail}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  )}
+                </Card>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2">Fortnite</h3>
-                <p className="text-muted-foreground text-sm">
-                  Gameplay intenso, estrategia y competencia en uno de los juegos más populares.
-                </p>
-              </div>
-            </Card>
-
-            {/* ASMR */}
-            <Card className="bg-card border-border/50 overflow-hidden hover:border-secondary/50 transition-all duration-300 group">
-              <div className="h-40 bg-gradient-to-br from-secondary/20 to-primary/20 flex items-center justify-center overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-secondary to-primary opacity-0 group-hover:opacity-10 transition-opacity" />
-                <span className="text-5xl font-bold text-secondary/30 group-hover:text-secondary/50 transition-colors">🎧</span>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2">ASMR</h3>
-                <p className="text-muted-foreground text-sm">
-                  Contenido relajante con sonidos cautivadores para descansar y desconectarse.
-                </p>
-              </div>
-            </Card>
+            ))}
           </div>
         </div>
 
         <div className="mt-12 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-30" />
-      </section>
-
-      {/* Gaming Section */}
-      <section className="py-16">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="relative group order-2 lg:order-1">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-primary to-secondary rounded-2xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300" />
-              <img
-                src="https://private-us-east-1.manuscdn.com/sessionFile/iIb9omfGIo39UAf2seoP6b/sandbox/jYjUVijznG5TgXvvsNFok0-img-3_1770429390000_na1fn_bWFyaWFuYWN1aV9nYW1pbmdfc2VjdGlvbg.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvaUliOW9tZkdJbzM5VUFmMnNlb1A2Yi9zYW5kYm94L2pZalVWaWp6bkc1VGdYdnZzTkZvazAtaW1nLTNfMTc3MDQyOTM5MDAwMF9uYTFmbl9iV0Z5YVdGdVlXTjFhVjluWVcxcGJtZGZjMlZqZEdsdmJnLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=F-WPdbQk0EqlonUpB8nu0t1WKeTia7YTXzFteYJYtPFJnGjxLBYtO6NCTJ3kbYmFHI7XY7~LrzTkDjeYEBm84Xq9r07OBhISYXbTc7P20TvNSw8Pemp8~2Phz3SpRBiFQc~MDV9hnaxjT359gHoplv-bsS9cnQEpIAfwpYGlO4Q79v35KObApi1RXvjFWLNgh0Ay~U7QQw-V42Ih5iAThJHefIJJw8wYXzPjDmX2yig2vrBnYRLSHFPEDf7TKWrBi~6pCnAHAY39tslY4vacc1UyZevkzXPQjlXoqT~4i8Mh1RTIkiggn0S3IQnzBYIVMqXpm1jnUTWKffP0-WbLdA__"
-                alt="Fortnite Gaming"
-                className="w-full h-auto rounded-2xl shadow-2xl relative z-10"
-              />
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6">
-                Experiencia <span className="text-blue-400">Gaming</span>
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                En los streams de Fortnite, MarianaCui demuestra habilidades competitivas y estrategia de juego. Cada partida es una oportunidad para conectar con la comunidad y compartir momentos emocionantes de victoria y aprendizaje.
-              </p>
-              <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-blue-400" />
-                  Gameplay competitivo y estratégico
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-blue-400" />
-                  Interacción constante con el chat
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-blue-400" />
-                  Momentos de tensión y diversión
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-30" />
-      </section>
-
-      {/* ASMR Section */}
-      <section className="py-16">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold mb-6">
-                Relajación <span className="text-secondary">ASMR</span>
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                El contenido ASMR de MarianaCui ofrece un escape perfecto del estrés cotidiano. Con sonidos cautivadores y una atmósfera tranquila, estos streams son ideales para relajarse, meditar o simplemente desconectarse.
-              </p>
-              <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-secondary" />
-                  Sonidos relajantes y cautivadores
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-secondary" />
-                  Ambiente tranquilo y acogedor
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-secondary" />
-                  Perfecto para dormir o meditar
-                </li>
-              </ul>
-            </div>
-
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-secondary via-primary to-blue-400 rounded-2xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300" />
-              <img
-                src="https://private-us-east-1.manuscdn.com/sessionFile/iIb9omfGIo39UAf2seoP6b/sandbox/jYjUVijznG5TgXvvsNFok0-img-4_1770429389000_na1fn_bWFyaWFuYWN1aV9hc21yX3NlY3Rpb24.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvaUliOW9tZkdJbzM5VUFmMnNlb1A2Yi9zYW5kYm94L2pZalVWaWp6bkc1VGdYdnZzTkZvazAtaW1nLTRfMTc3MDQyOTM4OTAwMF9uYTFmbl9iV0Z5YVdGdVlXTjFhVjloYzIxeVgzTmxZM1JwYjI0LnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=olYDrrbPFMDWeXTh~-UL1MbAdnn~ndxz0XQpvMelB8kuIAVXJrpCLSyiYICERN-A91MlH7hNSvIHMx1boDZ0OrZAAfH7Tft5GhdN2vdhvhpwwZmIRx4qW~BcfV8GMdmS1YRfbjIuNcvPl5lUmbk-5YOx-Pb9~FfYBUUT29zN9BhwwHsXIhUhp8Lk4GqCM3HOzppXwQinkBsk5TZc-X5F1hb~q~00DMfizARJm6nE1vy6FhYRVcYjhDM1sYc~byUmGbSAbUTBY5r5o5UuM35BetsDGnFqoGnBzRhBWSiLtsAa~YuIhipl~apDPwMgXLrnfxXQFgfhMqjqXeC56f0W~g__"
-                alt="ASMR Setup"
-                className="w-full h-auto rounded-2xl shadow-2xl relative z-10"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 h-px bg-gradient-to-r from-transparent via-secondary to-transparent opacity-30" />
       </section>
 
       {/* Social Links Section */}
